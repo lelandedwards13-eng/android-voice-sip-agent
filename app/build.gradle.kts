@@ -17,7 +17,7 @@ android {
         versionName = "0.4.5"
         // Filter all transitive JNI libraries as well as PJSIP's own module outputs.
         ndk {
-            //abiFilters += listOf("arm64-v8a", "x86_64")
+            //abiFilters += listOf("armeabi-v7a", "x86_64")
             abiFilters += "arm64-v8a"
         }
     }
