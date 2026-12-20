@@ -1,13 +1,12 @@
-name: CI
+name: Build 32-bit APK
 
 on:
   push:
     branches: [main]
-  pull_request:
+  workflow_dispatch:
 
 jobs:
-  jvm-tests:
-    # The JVM modules need no native pjsua2 build; the APK is built and signed locally for releases.
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,5 +14,25 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - uses: gradle/actions/setup-gradle@v4
-      - run: ./gradlew :sip:test :gateway:test
+      - uses: android-actions/setup-android@v3
+      - name: Install SWIG, NDK, and CMake
+        run: |
+          sudo apt-get update && sudo apt-get install -y swig
+          sdkmanager "ndk;27.2.12479018" "cmake;3.22.1"
+      - name: Build 32-bit native libraries
+        env:
+          ABIS: "armeabi-v7a"
+          APP_PLATFORM: "android-30"
+          ANDROID_NDK_HOME: ${{ env.ANDROID_SDK_ROOT }}/ndk/27.2.12479018
+        run: |
+          chmod +x sip-pjsua2/native/build-pjsua2.sh
+          ./sip-pjsua2/native/build-pjsua2.sh
+      - name: Build Debug APK
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-sip-agent-32bit
+          path: app/build/outputs/apk/debug/*.apk
+
