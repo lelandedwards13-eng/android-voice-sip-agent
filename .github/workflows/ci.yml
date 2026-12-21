@@ -14,6 +14,9 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Force 32-bit across all Gradle files
+        run: |
+          find . -name "*.gradle*" -exec sed -i 's/arm64-v8a/armeabi-v7a/g' {} +
       - name: Install SWIG, NDK, and CMake
         run: |
           sudo apt-get update && sudo apt-get install -y swig
