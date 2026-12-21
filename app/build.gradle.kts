@@ -11,7 +11,7 @@ android {
 
     defaultConfig {
         applicationId = "io.github.sparkcyf.voicesipagent"
-        minSdk = 28
+        minSdk = 30
         targetSdk = 36
         versionCode = 10
         versionName = "0.4.5"
