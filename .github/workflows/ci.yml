@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: '17'
       - name: Install SWIG, NDK, and CMake
         run: |
           sudo apt-get update && sudo apt-get install -y swig
@@ -21,7 +21,7 @@ jobs:
       - name: Build 32-bit native libraries
         env:
           ABIS: "armeabi-v7a"
-          APP_PLATFORM: "android-28"
+          APP_PLATFORM: "android-30"
           ANDROID_NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/27.2.12479018
         run: |
           chmod +x sip-pjsua2/native/build-pjsua2.sh
